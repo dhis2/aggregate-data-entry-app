@@ -1,3 +1,10 @@
+## [102.1.8](https://github.com/dhis2/aggregate-data-entry-app/compare/v102.1.7...v102.1.8) (2026-12-01)
+
+
+### Bug Fixes
+
+* **custom-forms:** copy all script attributes of custom forms ([#617](https://github.com/dhis2/aggregate-data-entry-app/issues/617)) ([38b08ce](https://github.com/dhis2/aggregate-data-entry-app/commit/38b08ce6645ea45f492c3dcdcf4dca656bd316a2))
+
 ## [102.1.7](https://github.com/dhis2/aggregate-data-entry-app/compare/v102.1.6...v102.1.7) (2026-11-10)
 
 
