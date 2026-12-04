@@ -9,7 +9,8 @@ import {
     getRelativeTime,
     useUserDisplayName,
 } from '../shared/index.js'
-import styles from './main-tool-bar.module.css'
+import styles from './completion-summary.module.css'
+import toolbarStyles from './main-tool-bar.module.css'
 
 const getSummaryText = ({ complete, name, timeAgo }) => {
     if (timeAgo) {
@@ -36,13 +37,17 @@ export default function CompletionSummary({
 }) {
     const { systemInfo = {} } = useConfig()
     const { serverTimeZoneId: timezone = 'Etc/UTC' } = systemInfo
-    const { username, displayName } = useUserDisplayName(lastUpdatedBy)
+    const { username, displayName, loading } = useUserDisplayName(lastUpdatedBy)
 
     const timeAgo = getRelativeTime({
         startDate: lastUpdated,
         calendar: 'gregory',
         timezone,
     })
+
+    if (loading) {
+        return null
+    }
 
     const tooltipContent = (
         <>
@@ -63,8 +68,10 @@ export default function CompletionSummary({
     )
 
     return (
-        <span className={cx(styles.completionSummary, styles.toolbarItem)}>
-            <span className={cx(styles.icon)}>
+        <span
+            className={cx(styles.completionSummary, toolbarStyles.toolbarItem)}
+        >
+            <span className={styles.icon}>
                 <IconInfo16 color={colors.grey700} />
             </span>
 
