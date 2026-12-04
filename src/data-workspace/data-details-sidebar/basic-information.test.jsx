@@ -97,6 +97,28 @@ describe('<BasicInformation />', () => {
         expect(getByText('a minute ago', { exact: false })).toBeInTheDocument()
     })
 
+    it('renders the name of who updated it instead of the username', async () => {
+        const { findByText } = render(
+            <BasicInformation
+                item={{ ...item, storedBy: 'admin' }}
+                onMarkForFollowup={noop}
+                onUnmarkForFollowup={noop}
+            />,
+            {
+                dataForCustomProvider: {
+                    userLookup: () => ({
+                        username: 'admin',
+                        displayName: 'John Traore',
+                    }),
+                },
+            }
+        )
+
+        expect(
+            await findByText('Last updated a minute ago by John Traore')
+        ).toBeInTheDocument()
+    })
+
     it('renders relative time with non-gregory calendar', () => {
         useConfig.mockImplementation(() => ({
             systemInfo: {

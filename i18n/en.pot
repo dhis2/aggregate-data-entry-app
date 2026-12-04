@@ -56,6 +56,12 @@ msgstr "Validation is not available while changes are pending"
 msgid "Run validation"
 msgstr "Run validation"
 
+msgid "Last completed {{- timeAgo}} by {{- name}}"
+msgstr "Last completed {{- timeAgo}} by {{- name}}"
+
+msgid "Last incompleted {{- timeAgo}} by {{- name}}"
+msgstr "Last incompleted {{- timeAgo}} by {{- name}}"
+
 msgid "Last completed by {{-username}}"
 msgstr "Last completed by {{-username}}"
 

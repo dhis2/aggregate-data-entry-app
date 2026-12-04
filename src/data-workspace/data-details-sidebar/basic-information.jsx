@@ -2,7 +2,11 @@ import { useConfig } from '@dhis2/app-runtime'
 import i18n from '@dhis2/d2-i18n'
 import { Tooltip, IconFlag16, colors } from '@dhis2/ui'
 import React from 'react'
-import { getRelativeTime, DateText } from '../../shared/index.js'
+import {
+    getRelativeTime,
+    DateText,
+    useUserDisplayName,
+} from '../../shared/index.js'
 import FollowUpButton from './basic-information-follow-up-button.jsx'
 import styles from './basic-information.module.css'
 import ItemPropType from './item-prop-type.js'
@@ -10,6 +14,7 @@ import ItemPropType from './item-prop-type.js'
 const BasicInformation = ({ item }) => {
     const { systemInfo = {} } = useConfig()
     const { serverTimeZoneId: timezone = 'Etc/UTC' } = systemInfo
+    const { username, displayName } = useUserDisplayName(item.storedBy)
 
     // if item.lastUpdated is "undefined", getRelativeTime returns null
     // and this will not be displayed
@@ -72,14 +77,23 @@ const BasicInformation = ({ item }) => {
                             {item.lastUpdated && (
                                 <Tooltip
                                     content={
-                                        <DateText date={item.lastUpdated} />
+                                        <>
+                                            {displayName !== username && (
+                                                <div>{`${displayName} (${username})`}</div>
+                                            )}
+                                            <div>
+                                                <DateText
+                                                    date={item.lastUpdated}
+                                                />
+                                            </div>
+                                        </>
                                     }
                                 >
                                     {i18n.t(
                                         'Last updated {{- timeAgo}} by {{- name}}',
                                         {
                                             timeAgo,
-                                            name: item.storedBy,
+                                            name: displayName,
                                         }
                                     )}
                                 </Tooltip>
