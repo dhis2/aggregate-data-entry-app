@@ -14,7 +14,7 @@ import ItemPropType from './item-prop-type.js'
 const BasicInformation = ({ item }) => {
     const { systemInfo = {} } = useConfig()
     const { serverTimeZoneId: timezone = 'Etc/UTC' } = systemInfo
-    const { label, loading } = useUserDisplayName(item.storedBy)
+    const { username, displayName, loading } = useUserDisplayName(item.storedBy)
 
     // if item.lastUpdated is "undefined", getRelativeTime returns null
     // and this will not be displayed
@@ -77,14 +77,23 @@ const BasicInformation = ({ item }) => {
                             {item.lastUpdated && !loading && (
                                 <Tooltip
                                     content={
-                                        <DateText date={item.lastUpdated} />
+                                        <>
+                                            {displayName !== username && (
+                                                <div>{`${displayName} (${username})`}</div>
+                                            )}
+                                            <div>
+                                                <DateText
+                                                    date={item.lastUpdated}
+                                                />
+                                            </div>
+                                        </>
                                     }
                                 >
                                     {i18n.t(
                                         'Last updated {{- timeAgo}} by {{- name}}',
                                         {
                                             timeAgo,
-                                            name: label,
+                                            name: displayName,
                                         }
                                     )}
                                 </Tooltip>

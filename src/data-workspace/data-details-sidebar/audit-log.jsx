@@ -183,9 +183,21 @@ AuditLog.propTypes = {
 }
 
 function AuditUser({ username }) {
-    const { label, loading } = useUserDisplayName(username)
+    const { displayName, loading } = useUserDisplayName(username)
 
-    return loading ? null : label
+    if (loading) {
+        return null
+    }
+
+    if (displayName === username) {
+        return username
+    }
+
+    return (
+        <Tooltip content={`${displayName} (${username})`}>
+            {displayName}
+        </Tooltip>
+    )
 }
 
 AuditUser.propTypes = {

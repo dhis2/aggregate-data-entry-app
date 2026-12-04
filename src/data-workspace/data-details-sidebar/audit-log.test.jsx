@@ -164,7 +164,7 @@ describe('<AuditLog />', () => {
         ).toBeInTheDocument()
     })
 
-    it('renders the name and username of who made each change', async () => {
+    it('renders the name of who made each change', async () => {
         useDataValueContext.mockImplementation(() => ({
             isLoading: false,
             data: {
@@ -197,7 +197,7 @@ describe('<AuditLog />', () => {
         await waitFor(() => expect(getAllByRole('row')).toHaveLength(3))
         const auditRows = getAllByRole('row')
         expect(
-            await within(auditRows[1]).findByText('John Traore (admin)')
+            await within(auditRows[1]).findByText('John Traore')
         ).toBeInTheDocument()
         expect(
             await within(auditRows[2]).findByText('imported')

@@ -1,5 +1,5 @@
 import i18n from '@dhis2/d2-i18n'
-import { IconInfo16, colors } from '@dhis2/ui'
+import { IconInfo16, Tooltip, colors } from '@dhis2/ui'
 import cx from 'classnames'
 import PropTypes from 'prop-types'
 import React from 'react'
@@ -30,12 +30,16 @@ export default function CompletionSummary({
     lastUpdated,
     lastUpdatedBy,
 }) {
-    const { label, loading } = useUserDisplayName(lastUpdatedBy)
+    const { username, displayName, loading } = useUserDisplayName(lastUpdatedBy)
     const date = useDateText(lastUpdated)
 
     if (loading) {
         return null
     }
+
+    const text = (
+        <span>{getSummaryText({ complete, name: displayName, date })}</span>
+    )
 
     return (
         <span
@@ -45,7 +49,13 @@ export default function CompletionSummary({
                 <IconInfo16 color={colors.grey700} />
             </span>
 
-            <span>{getSummaryText({ complete, name: label, date })}</span>
+            {displayName === username ? (
+                text
+            ) : (
+                <Tooltip content={`${displayName} (${username})`}>
+                    {text}
+                </Tooltip>
+            )}
         </span>
     )
 }
