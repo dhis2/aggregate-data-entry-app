@@ -36,7 +36,7 @@ describe('<CompletionSummary />', () => {
 
         expect(
             await findByText(
-                'Last completed by John Traore on 2026-11-19 12:00'
+                'Last completed by John Traore (admin) on 2026-11-19 12:00'
             )
         ).toBeInTheDocument()
     })
@@ -53,7 +53,7 @@ describe('<CompletionSummary />', () => {
 
         expect(
             await findByText(
-                'Last incompleted by John Traore on 2026-11-19 12:00'
+                'Last incompleted by John Traore (admin) on 2026-11-19 12:00'
             )
         ).toBeInTheDocument()
     })

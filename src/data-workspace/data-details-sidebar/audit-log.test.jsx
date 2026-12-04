@@ -124,7 +124,7 @@ describe('<AuditLog />', () => {
 
         expect(auditRows).toHaveLength(audits.length + 1)
 
-        const firstChangeName = within(auditRows[1]).getByText(
+        const firstChangeName = await within(auditRows[1]).findByText(
             'Firstname Lastname',
             {}
         )
@@ -132,7 +132,7 @@ describe('<AuditLog />', () => {
         const firstChangeValue = within(auditRows[1]).getByText('21', {})
         expect(firstChangeValue).toBeInTheDocument()
 
-        const secondChangeName = within(auditRows[2]).getByText(
+        const secondChangeName = await within(auditRows[2]).findByText(
             'Firstname2 Lastname2',
             {}
         )
@@ -141,7 +141,7 @@ describe('<AuditLog />', () => {
         expect(secondChangeValue).toBeInTheDocument()
         expect(auditRows[2].textContent).toContain('→21')
 
-        const thirdChangeName = within(auditRows[3]).getByText(
+        const thirdChangeName = await within(auditRows[3]).findByText(
             'Firstname3 Lastname3',
             {}
         )
@@ -161,6 +161,46 @@ describe('<AuditLog />', () => {
         // check that warning about limited audit history appears
         expect(
             getByText('log displays only changes made while audit was enabled')
+        ).toBeInTheDocument()
+    })
+
+    it('renders the name and username of who made each change', async () => {
+        useDataValueContext.mockImplementation(() => ({
+            isLoading: false,
+            data: {
+                audits: [
+                    {
+                        auditType: 'UPDATE',
+                        created: new Date('2021-02-01').toISOString(),
+                        modifiedBy: 'admin',
+                        value: '21',
+                    },
+                    {
+                        auditType: 'UPDATE',
+                        created: new Date('2021-01-01').toISOString(),
+                        modifiedBy: 'imported',
+                        value: '19',
+                    },
+                ],
+            },
+        }))
+        const userLookup = (type, { id }) =>
+            id === 'admin'
+                ? { username: 'admin', displayName: 'John Traore' }
+                : null
+
+        const { getAllByRole, container } = render(<AuditLog item={item} />, {
+            dataForCustomProvider: { userLookup },
+        })
+        userEvent.click(container.querySelector('summary'))
+
+        await waitFor(() => expect(getAllByRole('row')).toHaveLength(3))
+        const auditRows = getAllByRole('row')
+        expect(
+            await within(auditRows[1]).findByText('John Traore (admin)')
+        ).toBeInTheDocument()
+        expect(
+            await within(auditRows[2]).findByText('imported')
         ).toBeInTheDocument()
     })
 
@@ -214,7 +254,7 @@ describe('<AuditLog />', () => {
 
         expect(auditRows).toHaveLength(audits.length + 1)
 
-        const firstChangeName = within(auditRows[1]).getByText(
+        const firstChangeName = await within(auditRows[1]).findByText(
             'Firstname Lastname',
             {}
         )
@@ -225,7 +265,7 @@ describe('<AuditLog />', () => {
         )
         expect(firstChangeValue).toBeInTheDocument()
 
-        const secondChangeName = within(auditRows[2]).getByText(
+        const secondChangeName = await within(auditRows[2]).findByText(
             'Firstname2 Lastname2',
             {}
         )
@@ -287,7 +327,7 @@ describe('<AuditLog />', () => {
 
         expect(auditRows).toHaveLength(audits.length + 1)
 
-        const firstChangeName = within(auditRows[1]).getByText(
+        const firstChangeName = await within(auditRows[1]).findByText(
             'Firstname Lastname',
             {}
         )
@@ -298,7 +338,7 @@ describe('<AuditLog />', () => {
         )
         expect(firstChangeValue).toBeInTheDocument()
 
-        const secondChangeName = within(auditRows[2]).getByText(
+        const secondChangeName = await within(auditRows[2]).findByText(
             'Firstname2 Lastname2',
             {}
         )

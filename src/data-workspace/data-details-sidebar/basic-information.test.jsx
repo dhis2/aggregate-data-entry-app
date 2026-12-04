@@ -117,7 +117,7 @@ describe('<BasicInformation />', () => {
         )
 
         expect(
-            await findByText('Last updated a minute ago by John Traore')
+            await findByText('Last updated a minute ago by John Traore (admin)')
         ).toBeInTheDocument()
     })
 

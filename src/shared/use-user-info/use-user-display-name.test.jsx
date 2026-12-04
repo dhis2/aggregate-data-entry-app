@@ -11,7 +11,7 @@ const renderWithLookup = (username, userLookup) =>
     })
 
 describe('useUserDisplayName', () => {
-    it('resolves the username to the display name', async () => {
+    it('resolves the username to the name and username', async () => {
         const userLookup = jest.fn(() => ({
             username: 'admin',
             displayName: 'John Traore',
@@ -20,10 +20,9 @@ describe('useUserDisplayName', () => {
 
         expect(result.current.loading).toBe(true)
         await waitFor(() =>
-            expect(result.current.displayName).toBe('John Traore')
+            expect(result.current.label).toBe('John Traore (admin)')
         )
         expect(result.current.loading).toBe(false)
-        expect(result.current.username).toBe('admin')
         expect(userLookup).toHaveBeenCalledWith(
             'read',
             expect.objectContaining({ id: 'admin' }),
@@ -36,7 +35,7 @@ describe('useUserDisplayName', () => {
         const { result } = renderWithLookup('imported', userLookup)
 
         await waitFor(() => expect(result.current.loading).toBe(false))
-        expect(result.current.displayName).toBe('imported')
+        expect(result.current.label).toBe('imported')
     })
 
     it('falls back to the username when the lookup fails', async () => {
@@ -44,7 +43,7 @@ describe('useUserDisplayName', () => {
         const { result } = renderWithLookup('admin', userLookup)
 
         await waitFor(() => expect(result.current.loading).toBe(false))
-        expect(result.current.displayName).toBe('admin')
+        expect(result.current.label).toBe('admin')
     })
 
     it('ignores a lookup result for a different user', async () => {
@@ -55,7 +54,7 @@ describe('useUserDisplayName', () => {
         const { result } = renderWithLookup('abcdefghijk', userLookup)
 
         await waitFor(() => expect(userLookup).toHaveBeenCalled())
-        expect(result.current.displayName).toBe('abcdefghijk')
+        expect(result.current.label).toBe('abcdefghijk')
     })
 
     it('does not look up an empty username', () => {
@@ -63,7 +62,7 @@ describe('useUserDisplayName', () => {
         const { result } = renderWithLookup(undefined, userLookup)
 
         expect(userLookup).not.toHaveBeenCalled()
-        expect(result.current.displayName).toBeUndefined()
+        expect(result.current.label).toBeUndefined()
         expect(result.current.loading).toBe(false)
     })
 })

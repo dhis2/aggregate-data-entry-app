@@ -20,6 +20,7 @@ import {
     DateText,
     convertFromIso8601ToString,
     VALUE_TYPES,
+    useUserDisplayName,
 } from '../../shared/index.js'
 import styles from './audit-log.module.css'
 import useDataValueContext from './use-data-value-context.js'
@@ -134,7 +135,9 @@ export default function AuditLog({ item }) {
                                             />
                                         ) : null}
                                     </DataTableCell>
-                                    <DataTableCell>{user}</DataTableCell>
+                                    <DataTableCell>
+                                        <AuditUser username={user} />
+                                    </DataTableCell>
                                     <DataTableCell>
                                         <div>
                                             {auditType === 'DELETE' && (
@@ -177,6 +180,16 @@ AuditLog.propTypes = {
         comment: PropTypes.string,
         valueType: PropTypes.string,
     }).isRequired,
+}
+
+function AuditUser({ username }) {
+    const { label, loading } = useUserDisplayName(username)
+
+    return loading ? null : label
+}
+
+AuditUser.propTypes = {
+    username: PropTypes.string,
 }
 
 function DeletedValue({ value }) {

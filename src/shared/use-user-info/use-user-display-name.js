@@ -1,3 +1,4 @@
+import i18n from '@dhis2/d2-i18n'
 import { useQuery } from '@tanstack/react-query'
 
 const queryOpts = {
@@ -21,8 +22,12 @@ export const useUserDisplayName = (username) => {
         username && data?.username === username ? data.displayName : undefined
 
     return {
-        username,
-        displayName: displayName || username,
+        label: displayName
+            ? i18n.t('{{- name}} ({{- username}})', {
+                  name: displayName,
+                  username,
+              })
+            : username,
         // fetchStatus is still idle on the first render, before fetching
         loading: !!username && status === 'loading' && fetchStatus !== 'paused',
     }
