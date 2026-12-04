@@ -192,7 +192,7 @@ describe('<AuditLog />', () => {
         const { getAllByRole, container } = render(<AuditLog item={item} />, {
             dataForCustomProvider: { userLookup },
         })
-        userEvent.click(container.querySelector('summary'))
+        await userEvent.click(container.querySelector('summary'))
 
         await waitFor(() => expect(getAllByRole('row')).toHaveLength(3))
         const auditRows = getAllByRole('row')
