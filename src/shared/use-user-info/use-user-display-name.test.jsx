@@ -18,9 +18,11 @@ describe('useUserDisplayName', () => {
         }))
         const { result } = renderWithLookup('admin', userLookup)
 
+        expect(result.current.loading).toBe(true)
         await waitFor(() =>
             expect(result.current.displayName).toBe('John Traore')
         )
+        expect(result.current.loading).toBe(false)
         expect(result.current.username).toBe('admin')
         expect(userLookup).toHaveBeenCalledWith(
             'read',
@@ -33,7 +35,7 @@ describe('useUserDisplayName', () => {
         const userLookup = jest.fn(() => null)
         const { result } = renderWithLookup('imported', userLookup)
 
-        await waitFor(() => expect(userLookup).toHaveBeenCalled())
+        await waitFor(() => expect(result.current.loading).toBe(false))
         expect(result.current.displayName).toBe('imported')
     })
 
@@ -41,7 +43,7 @@ describe('useUserDisplayName', () => {
         const userLookup = jest.fn(() => Promise.reject(new Error('403')))
         const { result } = renderWithLookup('admin', userLookup)
 
-        await waitFor(() => expect(userLookup).toHaveBeenCalled())
+        await waitFor(() => expect(result.current.loading).toBe(false))
         expect(result.current.displayName).toBe('admin')
     })
 
@@ -62,5 +64,6 @@ describe('useUserDisplayName', () => {
 
         expect(userLookup).not.toHaveBeenCalled()
         expect(result.current.displayName).toBeUndefined()
+        expect(result.current.loading).toBe(false)
     })
 })

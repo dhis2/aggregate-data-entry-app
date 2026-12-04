@@ -84,8 +84,8 @@ describe('<BasicInformation />', () => {
         expect(getByText(item.code, { exact: false })).toBeInTheDocument()
     })
 
-    it('renders when the item was last updated as well as who updated it', () => {
-        const { getByText } = render(
+    it('renders when the item was last updated as well as who updated it', async () => {
+        const { findByText, getByText } = render(
             <BasicInformation
                 item={item}
                 onMarkForFollowup={noop}
@@ -93,7 +93,9 @@ describe('<BasicInformation />', () => {
             />
         )
 
-        expect(getByText(item.storedBy, { exact: false })).toBeInTheDocument()
+        expect(
+            await findByText(item.storedBy, { exact: false })
+        ).toBeInTheDocument()
         expect(getByText('a minute ago', { exact: false })).toBeInTheDocument()
     })
 
@@ -119,7 +121,7 @@ describe('<BasicInformation />', () => {
         ).toBeInTheDocument()
     })
 
-    it('renders relative time with non-gregory calendar', () => {
+    it('renders relative time with non-gregory calendar', async () => {
         useConfig.mockImplementation(() => ({
             systemInfo: {
                 serverTimeZoneId: 'Africa/Abidjan',
@@ -127,7 +129,7 @@ describe('<BasicInformation />', () => {
             },
         }))
 
-        const { getByText } = render(
+        const { findByText, getByText } = render(
             <BasicInformation
                 item={item}
                 onMarkForFollowup={noop}
@@ -135,7 +137,9 @@ describe('<BasicInformation />', () => {
             />
         )
 
-        expect(getByText(item.storedBy, { exact: false })).toBeInTheDocument()
+        expect(
+            await findByText(item.storedBy, { exact: false })
+        ).toBeInTheDocument()
         expect(
             getByText('a minute ago', {
                 exact: false,

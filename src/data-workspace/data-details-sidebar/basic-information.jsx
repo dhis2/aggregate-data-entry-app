@@ -14,7 +14,7 @@ import ItemPropType from './item-prop-type.js'
 const BasicInformation = ({ item }) => {
     const { systemInfo = {} } = useConfig()
     const { serverTimeZoneId: timezone = 'Etc/UTC' } = systemInfo
-    const { username, displayName } = useUserDisplayName(item.storedBy)
+    const { username, displayName, loading } = useUserDisplayName(item.storedBy)
 
     // if item.lastUpdated is "undefined", getRelativeTime returns null
     // and this will not be displayed
@@ -74,7 +74,7 @@ const BasicInformation = ({ item }) => {
                             })}
                         </li>
                         <li>
-                            {item.lastUpdated && (
+                            {item.lastUpdated && !loading && (
                                 <Tooltip
                                     content={
                                         <>

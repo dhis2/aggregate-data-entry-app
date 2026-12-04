@@ -57,9 +57,9 @@ describe('<CompletionSummary />', () => {
         ).toBeInTheDocument()
     })
 
-    it('shows the username until the name is known, and without a date', () => {
-        const { getByText } = render(
-            <CompletionSummary complete lastUpdatedBy="imported" />,
+    it('shows nothing while the name is loading', () => {
+        const { queryByText } = render(
+            <CompletionSummary complete lastUpdatedBy="admin" />,
             {
                 dataForCustomProvider: {
                     userLookup: () => new Promise(() => null),
@@ -67,6 +67,17 @@ describe('<CompletionSummary />', () => {
             }
         )
 
-        expect(getByText('Last completed by imported')).toBeInTheDocument()
+        expect(queryByText(/Last completed/)).not.toBeInTheDocument()
+    })
+
+    it('shows the username, without a date, when no user matches', async () => {
+        const { findByText } = render(
+            <CompletionSummary complete lastUpdatedBy="imported" />,
+            { dataForCustomProvider: { userLookup: () => null } }
+        )
+
+        expect(
+            await findByText('Last completed by imported')
+        ).toBeInTheDocument()
     })
 })
