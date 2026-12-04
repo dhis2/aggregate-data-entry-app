@@ -5,8 +5,8 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-06-01T13:05:23.374Z\n"
-"PO-Revision-Date: 2026-06-01T13:05:23.375Z\n"
+"POT-Creation-Date: 2026-12-04T13:58:17.354Z\n"
+"PO-Revision-Date: 2026-12-04T13:58:17.355Z\n"
 
 msgid "There was a problem loading metadata"
 msgstr "There was a problem loading metadata"
@@ -25,6 +25,18 @@ msgstr "Mark incomplete"
 
 msgid "Mark complete"
 msgstr "Mark complete"
+
+msgid "Last completed {{- timeAgo}} by {{- name}}"
+msgstr "Last completed {{- timeAgo}} by {{- name}}"
+
+msgid "Last incompleted {{- timeAgo}} by {{- name}}"
+msgstr "Last incompleted {{- timeAgo}} by {{- name}}"
+
+msgid "Last completed by {{-username}}"
+msgstr "Last completed by {{-username}}"
+
+msgid "Last incompleted by {{-username}}"
+msgstr "Last incompleted by {{-username}}"
 
 msgid "Hide details"
 msgstr "Hide details"
@@ -55,18 +67,6 @@ msgstr "Validation is not available while changes are pending"
 
 msgid "Run validation"
 msgstr "Run validation"
-
-msgid "Last completed {{- timeAgo}} by {{- name}}"
-msgstr "Last completed {{- timeAgo}} by {{- name}}"
-
-msgid "Last incompleted {{- timeAgo}} by {{- name}}"
-msgstr "Last incompleted {{- timeAgo}} by {{- name}}"
-
-msgid "Last completed by {{-username}}"
-msgstr "Last completed by {{-username}}"
-
-msgid "Last incompleted by {{-username}}"
-msgstr "Last incompleted by {{-username}}"
 
 msgid "Couldn't validate the form, please try again later"
 msgstr "Couldn't validate the form, please try again later"
@@ -251,11 +251,17 @@ msgstr "Shift + Tab"
 msgid "No results found for {{filter}}"
 msgstr "No results found for {{filter}}"
 
+msgid "ID not found"
+msgstr "ID not found"
+
 msgid "Could not find a data set for the selected id"
 msgstr "Could not find a data set for the selected id"
 
-msgid "There are no data sets available!"
-msgstr "There are no data sets available!"
+msgid "No data sets available"
+msgstr "No data sets available"
+
+msgid "There are no data sets configured, or you do not have access to view them."
+msgstr "There are no data sets configured, or you do not have access to view them."
 
 msgid "Search for a data set"
 msgstr "Search for a data set"
@@ -280,6 +286,16 @@ msgstr "Options"
 
 msgid "Search org units"
 msgstr "Search org units"
+
+msgid ""
+"Showing the first {{maxResults}} results. Refine your search to find other "
+"organisation units."
+msgstr ""
+"Showing the first {{maxResults}} results. Refine your search to find other "
+"organisation units."
+
+msgid "No data sets are assigned to this organisation unit"
+msgstr "No data sets are assigned to this organisation unit"
 
 msgid "Dataset is not assigned to this organisation unit"
 msgstr "Dataset is not assigned to this organisation unit"
