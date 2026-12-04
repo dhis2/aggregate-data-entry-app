@@ -1,3 +1,10 @@
+# [102.2.0](https://github.com/dhis2/aggregate-data-entry-app/compare/v102.1.9...v102.2.0) (2026-12-04)
+
+
+### Features
+
+* show name and username of users in data entry [DHIS2-20057] ([#620](https://github.com/dhis2/aggregate-data-entry-app/issues/620)) ([d6a0e18](https://github.com/dhis2/aggregate-data-entry-app/commit/d6a0e18487704fcef887d785319a472a1665ba6d))
+
 ## [102.1.9](https://github.com/dhis2/aggregate-data-entry-app/compare/v102.1.8...v102.1.9) (2026-12-04)
 
 
