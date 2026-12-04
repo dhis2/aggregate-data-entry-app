@@ -15,15 +15,12 @@ const userLookup = jest.fn(() => ({
 
 describe('<CompletionSummary />', () => {
     beforeEach(() => {
-        jest.useFakeTimers('modern')
-        jest.setSystemTime(new Date('2026-11-19T15:00Z').getTime())
         useConfig.mockReturnValue({
             systemInfo: { serverTimeZoneId: 'Etc/UTC', calendar: 'gregory' },
         })
     })
 
     afterEach(() => {
-        jest.useRealTimers()
         jest.clearAllMocks()
     })
 
@@ -38,7 +35,9 @@ describe('<CompletionSummary />', () => {
         )
 
         expect(
-            await findByText('Last completed 3 hours ago by John Traore')
+            await findByText(
+                'Last completed by John Traore on 2026-11-19 12:00'
+            )
         ).toBeInTheDocument()
     })
 
@@ -53,7 +52,9 @@ describe('<CompletionSummary />', () => {
         )
 
         expect(
-            await findByText('Last incompleted 3 hours ago by John Traore')
+            await findByText(
+                'Last incompleted by John Traore on 2026-11-19 12:00'
+            )
         ).toBeInTheDocument()
     })
 
