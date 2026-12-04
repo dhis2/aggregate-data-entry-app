@@ -37,7 +37,7 @@ export const useDateText = (date, { includeTimeZone } = {}) => {
     const { calendar = 'gregory', dateFormat } = systemInfo
     const { fromServerDate } = useTimeZoneConversion()
 
-    if (!date || isNaN(new Date(date))) {
+    if (!date || Number.isNaN(new Date(date).getTime())) {
         return null
     }
 
