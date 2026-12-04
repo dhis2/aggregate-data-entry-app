@@ -1,3 +1,10 @@
+## [102.1.9](https://github.com/dhis2/aggregate-data-entry-app/compare/v102.1.8...v102.1.9) (2026-12-04)
+
+
+### Bug Fixes
+
+* show who completed a form and when, by name [DHIS2-22546] ([#619](https://github.com/dhis2/aggregate-data-entry-app/issues/619)) ([b510400](https://github.com/dhis2/aggregate-data-entry-app/commit/b510400ed6416a9f3aa849ab491132a0f1704c61))
+
 ## [102.1.8](https://github.com/dhis2/aggregate-data-entry-app/compare/v102.1.7...v102.1.8) (2026-12-01)
 
 
