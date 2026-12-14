@@ -1419,8 +1419,14 @@ dhis2.de.getSelectedPeriod = function()
  */
 dhis2.de.lockForm = function()
 {
-    $( 'input').attr( 'readonly', 'readonly' ).prop( 'disabled', true );
-    $( 'textarea').attr( 'readonly', 'readonly' ).prop( 'disabled', true );
+    // [custom-forms] readonly keeps fields clickable for their audit and history
+    $( 'input, textarea' ).attr( 'readonly', 'readonly' );
+
+    // [custom-forms] an embedding app only shows values, so nothing can change
+    if ( window.dhis2.shim?.readOnly )
+    {
+        $( 'input, textarea, select' ).prop( 'disabled', true );
+    }
 }
 
 /*

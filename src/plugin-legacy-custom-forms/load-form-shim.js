@@ -123,6 +123,9 @@ const loadCustomFormShim = ({
         saveValue(dataValue, options)
     }
 
+    // see lockForm in form.js
+    window.dhis2.shim.readOnly = readOnly
+
     // shown instead of fetching the stored values (see form.js)
     window.dhis2.shim.dataValues = dataValues
 
