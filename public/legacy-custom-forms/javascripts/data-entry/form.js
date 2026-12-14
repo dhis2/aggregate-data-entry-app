@@ -939,7 +939,11 @@ function insertDataValues( json )
         {
             var entryField = $( fieldId );
 
-            if ( 'true' == valueToShow && ( entryField.attr( 'name' ) == 'entrytrueonly' || entryField.hasClass( "entrytrueonly" ) ) )
+            if ( window.dhis2.shim?.readOnly && !dhis2.de.fitsEntryField( entryField, valueToShow, value.dataElement ) )
+            {
+                dhis2.de.showValueAsText( fieldId, valueToShow );
+            }
+            else if ( 'true' == valueToShow && ( entryField.attr( 'name' ) == 'entrytrueonly' || entryField.hasClass( "entrytrueonly" ) ) )
             {
               $( fieldId ).prop( 'checked', true );
             }
@@ -1410,6 +1414,65 @@ dhis2.de.getSelectedPeriod = function()
     }
     
     return period;
+}
+
+/**
+ * [custom-forms] whether a field can show a value: an embedding app can pass
+ * totals whatever the field's type, such as a count of yes answers
+ */
+dhis2.de.fitsEntryField = function( entryField, value, dataElementId )
+{
+    if ( !value )
+    {
+        return true;
+    }
+
+    if ( entryField.attr( 'name' ) == 'entrytrueonly' || entryField.hasClass( 'entrytrueonly' ) )
+    {
+        return value == 'true';
+    }
+
+    if ( entryField.hasClass( 'entryselect' ) )
+    {
+        return value == 'true' || value == 'false';
+    }
+
+    if ( entryField.attr( 'name' ) == 'entryoptionset' || entryField.hasClass( 'entryoptionset' ) )
+    {
+        var optionSetId = dhis2.de.dataElements[dataElementId]?.optionSet?.id;
+        var options = dhis2.de.optionSets[optionSetId]?.options;
+
+        // without the options, leave it to the field as before
+        return !options?.length || options.some( function( option )
+        {
+            return option && option.code == value;
+        } );
+    }
+
+    return true;
+}
+
+/**
+ * [custom-forms] shows a value as text in place of its field (yes/no radios
+ * share an id, option sets are wrapped by select2)
+ */
+dhis2.de.showValueAsText = function( fieldId, value )
+{
+    var id = fieldId.substring( 1 );
+    var fields = $( '[id="' + id + '"]' );
+    var first = fields.first().closest( 'label' );
+
+    if ( !first.length )
+    {
+        first = fields.first();
+    }
+
+    $( '<span class="entryreadonlyvalue">' ).text( value ).insertBefore( first );
+
+    fields.add( fields.closest( 'label' ) )
+        .add( $( 'label[for="' + id + '"]' ) )
+        .add( $( '[id="s2id_' + id + '"]' ) )
+        .hide();
 }
 
 /**

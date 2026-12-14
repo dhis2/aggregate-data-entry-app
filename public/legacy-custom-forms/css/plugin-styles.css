@@ -3,3 +3,8 @@
     background-color: #eee;
     cursor: not-allowed;
 }
+/* a value shown in place of a field that can't show it (see form.js) */
+.entryreadonlyvalue {
+    display: inline-block;
+    padding: 4px;
+}
