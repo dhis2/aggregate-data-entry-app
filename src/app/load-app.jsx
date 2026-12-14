@@ -1,13 +1,14 @@
 import i18n from '@dhis2/d2-i18n'
 import { CircularLoader, CenteredContent, NoticeBox } from '@dhis2/ui'
-import { node } from 'prop-types'
+import { bool, node } from 'prop-types'
 import React from 'react'
 import { useCustomFormsPrefetch } from '../custom-forms/index.js'
 import { useMetadata, useUserInfo } from '../shared/index.js'
 import css from './load-app.module.css'
 
-const LoadApp = ({ children }) => {
-    useCustomFormsPrefetch()
+// prefetchCustomForms makes every custom form available offline
+const LoadApp = ({ children, prefetchCustomForms = true }) => {
+    useCustomFormsPrefetch({ enabled: prefetchCustomForms })
 
     const metadata = useMetadata()
     const userInfo = useUserInfo()
@@ -53,6 +54,7 @@ const LoadApp = ({ children }) => {
 
 LoadApp.propTypes = {
     children: node,
+    prefetchCustomForms: bool,
 }
 
 export default LoadApp

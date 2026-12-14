@@ -2,9 +2,15 @@ import { QueryClient } from '@tanstack/react-query'
 import { render, renderHook, screen, waitFor } from '@testing-library/react'
 import React from 'react'
 import { MemoryRouter, useLocation } from 'react-router-dom'
-import { EmbeddedContext, useDataValueSet } from '../shared/index.js'
-import { Wrapper } from '../test-utils/index.js'
 import {
+    EmbeddedContext,
+    metadataQueryKey,
+    useDataValueSet,
+} from '../shared/index.js'
+import { Wrapper } from '../test-utils/index.js'
+import { fetchDataSetMetadata } from './data-set-metadata.js'
+import {
+    DataSetMetadata,
     FollowSelection,
     SyncHostValues,
     toHostDataValues,
@@ -18,6 +24,10 @@ jest.mock(
         default: jest.fn(() => ['dataEntry/dataValues', { params: {} }]),
     })
 )
+
+jest.mock('./data-set-metadata.js', () => ({
+    fetchDataSetMetadata: jest.fn(),
+}))
 
 jest.mock('../shared/use-context-selection/use-is-valid-selection.js', () => ({
     useIsValidSelection: jest.fn(() => true),
@@ -86,5 +96,42 @@ describe('SyncHostValues', () => {
         hostDataValues = dataValue('2')
         rerender()
         await waitFor(() => expect(value(result)).toBe('2'))
+    })
+})
+
+describe('DataSetMetadata', () => {
+    const renderWith = (queryClient) =>
+        render(
+            <Wrapper dataForCustomProvider={{}} queryClient={queryClient}>
+                <DataSetMetadata dataSetId="ds">
+                    <p>workspace</p>
+                </DataSetMetadata>
+            </Wrapper>
+        )
+
+    it("uses the data set's metadata instead of dataEntry/metadata", async () => {
+        const metadata = { dataSets: [{ id: 'ds' }] }
+        fetchDataSetMetadata.mockResolvedValue(metadata)
+        const queryClient = new QueryClient()
+
+        renderWith(queryClient)
+
+        expect(await screen.findByText('workspace')).toBeInTheDocument()
+        expect(fetchDataSetMetadata).toHaveBeenCalledWith(
+            expect.anything(),
+            'ds'
+        )
+        expect(queryClient.getQueryData(metadataQueryKey)).toBe(metadata)
+    })
+
+    it("says so when the data set can't be loaded", async () => {
+        fetchDataSetMetadata.mockRejectedValue(new Error('403'))
+
+        renderWith(new QueryClient())
+
+        expect(
+            await screen.findByText('The data entry form is not available')
+        ).toBeInTheDocument()
+        expect(screen.queryByText('workspace')).not.toBeInTheDocument()
     })
 })

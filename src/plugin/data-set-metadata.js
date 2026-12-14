@@ -1,7 +1,8 @@
 /*
- * dataEntry/metadata only has the data sets the user can enter data for, so a
- * readable one is fetched from the regular API with the same fields
- * (DefaultDataSetMetadataExportService in dhis2-core).
+ * One data set's metadata, shaped like dataEntry/metadata: from the regular
+ * API with the fields that endpoint uses (DefaultDataSetMetadataExportService
+ * in dhis2-core), as dataEntry/metadata has all the data sets the user can
+ * enter data for, but none that are only readable.
  */
 
 // data queries can't use field groups such as :simple
@@ -231,17 +232,3 @@ export const fetchDataSetMetadata = async (engine, dataSetId) => {
         optionSets,
     }
 }
-
-export const mergeMetadata = (metadata, addition) => ({
-    ...metadata,
-    ...Object.fromEntries(
-        Object.entries(addition).map(([type, items]) => {
-            const existing = metadata[type] ?? []
-            const ids = new Set(existing.map(({ id }) => id))
-            return [
-                type,
-                [...existing, ...items.filter(({ id }) => !ids.has(id))],
-            ]
-        })
-    ),
-})

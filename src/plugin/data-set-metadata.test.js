@@ -1,4 +1,4 @@
-import { fetchDataSetMetadata, mergeMetadata } from './data-set-metadata.js'
+import { fetchDataSetMetadata } from './data-set-metadata.js'
 
 const response = {
     dataSet: {
@@ -99,27 +99,5 @@ describe('fetchDataSetMetadata', () => {
         expect(engine.queries.some((query) => 'indicators' in query)).toBe(
             false
         )
-    })
-})
-
-describe('mergeMetadata', () => {
-    it('adds what is missing and keeps everything else', () => {
-        expect(
-            mergeMetadata(
-                {
-                    dataSets: [{ id: 'writable' }],
-                    categoryCombos: [{ id: 'default', name: 'kept' }],
-                    optionSets: [{ id: 'os' }],
-                },
-                {
-                    dataSets: [{ id: 'readable' }],
-                    categoryCombos: [{ id: 'default', name: 'added' }],
-                }
-            )
-        ).toEqual({
-            dataSets: [{ id: 'writable' }, { id: 'readable' }],
-            categoryCombos: [{ id: 'default', name: 'kept' }],
-            optionSets: [{ id: 'os' }],
-        })
     })
 })

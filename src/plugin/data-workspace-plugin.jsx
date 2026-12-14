@@ -12,11 +12,9 @@ import {
     dataValueSetQueryKey,
     EmbeddedContext,
     metadataQueryKey,
-    selectors,
-    useMetadata,
     withServerDefaults,
 } from '../shared/index.js'
-import { fetchDataSetMetadata, mergeMetadata } from './data-set-metadata.js'
+import { fetchDataSetMetadata } from './data-set-metadata.js'
 import styles from './data-workspace-plugin.module.css'
 import '../locales/index.js'
 
@@ -52,31 +50,26 @@ FollowSelection.propTypes = {
     children: PropTypes.node,
 }
 
-// dataEntry/metadata only has the data sets the user can enter data for;
-// others the user can read are added to it
-const CheckedDataWorkspace = ({ dataSetId }) => {
+/*
+ * Only the shown data set's metadata, instead of dataEntry/metadata with all
+ * the data sets the user can enter data for: an embedded workspace can't go
+ * to another one, and a read-only data set isn't in dataEntry/metadata.
+ */
+export const DataSetMetadata = ({ dataSetId, children }) => {
     const engine = useDataEngine()
     const queryClient = useQueryClient()
-    const { data: metadata } = useMetadata()
-    const available = Boolean(selectors.getDataSetById(metadata, dataSetId))
-    const readable = useQuery(
-        ['readableDataSetMetadata', dataSetId],
-        () => fetchDataSetMetadata(engine, dataSetId),
-        { enabled: !available, staleTime: Infinity, retry: false }
+    const { data, isError } = useQuery(
+        ['dataSetMetadata', dataSetId],
+        async () => {
+            const metadata = await fetchDataSetMetadata(engine, dataSetId)
+            // in place of dataEntry/metadata, so it is never fetched
+            queryClient.setQueryData(metadataQueryKey, metadata)
+            return metadata
+        },
+        { staleTime: Infinity, retry: false }
     )
 
-    useEffect(() => {
-        if (!available && readable.data) {
-            queryClient.setQueryData(metadataQueryKey, (current) =>
-                mergeMetadata(current, readable.data)
-            )
-        }
-    }, [available, readable.data, queryClient])
-
-    if (available) {
-        return <DataWorkspace />
-    }
-    if (readable.isError) {
+    if (isError) {
         return (
             <NoticeBox
                 className={styles.message}
@@ -88,15 +81,19 @@ const CheckedDataWorkspace = ({ dataSetId }) => {
             </NoticeBox>
         )
     }
-    return (
-        <CenteredContent>
-            <CircularLoader />
-        </CenteredContent>
-    )
+    if (!data) {
+        return (
+            <CenteredContent>
+                <CircularLoader />
+            </CenteredContent>
+        )
+    }
+    return children
 }
 
-CheckedDataWorkspace.propTypes = {
+DataSetMetadata.propTypes = {
     dataSetId: PropTypes.string.isRequired,
+    children: PropTypes.node,
 }
 
 // values may come as numbers, e.g. a report's totals; fields expect strings
@@ -169,9 +166,11 @@ export const DataWorkspacePlugin = ({
             <OuterComponents router={Router} persistQueries={false}>
                 <SyncHostValues dataValues={hostDataValues} />
                 <FollowSelection search={search}>
-                    <LoadApp>
-                        <CheckedDataWorkspace dataSetId={dataSetId} />
-                    </LoadApp>
+                    <DataSetMetadata dataSetId={dataSetId}>
+                        <LoadApp prefetchCustomForms={false}>
+                            <DataWorkspace />
+                        </LoadApp>
+                    </DataSetMetadata>
                 </FollowSelection>
             </OuterComponents>
         </EmbeddedContext.Provider>
