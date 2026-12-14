@@ -5,8 +5,8 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-11-27T07:43:27.683Z\n"
-"PO-Revision-Date: 2026-11-27T07:43:27.683Z\n"
+"POT-Creation-Date: 2026-12-04T14:25:24.885Z\n"
+"PO-Revision-Date: 2026-12-04T14:25:24.886Z\n"
 
 msgid "There was a problem loading metadata"
 msgstr "There was a problem loading metadata"
@@ -25,6 +25,18 @@ msgstr "Mark incomplete"
 
 msgid "Mark complete"
 msgstr "Mark complete"
+
+msgid "Last completed by {{- name}} on {{- date}}"
+msgstr "Last completed by {{- name}} on {{- date}}"
+
+msgid "Last incompleted by {{- name}} on {{- date}}"
+msgstr "Last incompleted by {{- name}} on {{- date}}"
+
+msgid "Last completed by {{-username}}"
+msgstr "Last completed by {{-username}}"
+
+msgid "Last incompleted by {{-username}}"
+msgstr "Last incompleted by {{-username}}"
 
 msgid "Hide details"
 msgstr "Hide details"
@@ -55,12 +67,6 @@ msgstr "Validation is not available while changes are pending"
 
 msgid "Run validation"
 msgstr "Run validation"
-
-msgid "Last completed by {{-username}}"
-msgstr "Last completed by {{-username}}"
-
-msgid "Last incompleted by {{-username}}"
-msgstr "Last incompleted by {{-username}}"
 
 msgid "Couldn't validate the form, please try again later"
 msgstr "Couldn't validate the form, please try again later"

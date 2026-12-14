@@ -104,7 +104,7 @@ describe('useSetFormCompletionMutation', () => {
         expect(onDataValueSuccess).toHaveBeenCalledTimes(0)
     })
 
-    it('should optimistically update the completion state and lastUpdatedBy', async () => {
+    it('should optimistically update the completion state, lastUpdated and lastUpdatedBy', async () => {
         const queryCache = new QueryCache()
 
         const { result: setFormCompletion } = renderHook(
@@ -140,6 +140,9 @@ describe('useSetFormCompletionMutation', () => {
         expect(cachedDataValues.completeStatus.complete).toBe(true)
         expect(cachedDataValues.completeStatus.lastUpdatedBy).toBe(
             'some new user'
+        )
+        expect(cachedDataValues.completeStatus.lastUpdated).toMatch(
+            /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}$/
         )
     })
 

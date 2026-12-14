@@ -1,0 +1,16 @@
+.completionSummary {
+    display: flex;
+    align-items: center;
+    border: 0;
+    padding: 4px;
+    font-size: 14px;
+    line-height: 18px;
+    background: var(--colors-blue050);
+}
+
+.icon {
+    display: block;
+    margin-inline-end: 4px;
+    block-size: 16px;
+    inline-size: 16px;
+}

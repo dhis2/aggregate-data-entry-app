@@ -1,3 +1,24 @@
+# [102.2.0](https://github.com/dhis2/aggregate-data-entry-app/compare/v102.1.9...v102.2.0) (2026-12-04)
+
+
+### Features
+
+* show name and username of users in data entry [DHIS2-20057] ([#620](https://github.com/dhis2/aggregate-data-entry-app/issues/620)) ([d6a0e18](https://github.com/dhis2/aggregate-data-entry-app/commit/d6a0e18487704fcef887d785319a472a1665ba6d))
+
+## [102.1.9](https://github.com/dhis2/aggregate-data-entry-app/compare/v102.1.8...v102.1.9) (2026-12-04)
+
+
+### Bug Fixes
+
+* show who completed a form and when, by name [DHIS2-22546] ([#619](https://github.com/dhis2/aggregate-data-entry-app/issues/619)) ([b510400](https://github.com/dhis2/aggregate-data-entry-app/commit/b510400ed6416a9f3aa849ab491132a0f1704c61))
+
+## [102.1.8](https://github.com/dhis2/aggregate-data-entry-app/compare/v102.1.7...v102.1.8) (2026-12-01)
+
+
+### Bug Fixes
+
+* **custom-forms:** copy all script attributes of custom forms ([#617](https://github.com/dhis2/aggregate-data-entry-app/issues/617)) ([38b08ce](https://github.com/dhis2/aggregate-data-entry-app/commit/38b08ce6645ea45f492c3dcdcf4dca656bd316a2))
+
 ## [102.1.7](https://github.com/dhis2/aggregate-data-entry-app/compare/v102.1.6...v102.1.7) (2026-11-10)
 
 

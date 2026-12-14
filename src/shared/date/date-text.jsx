@@ -31,39 +31,37 @@ const formatDate = ({
     }`
 }
 
-export const DateText = ({ date, includeTimeZone }) => {
+// expects an ISO date in server time; null if missing or unparsable
+export const useDateText = (date, { includeTimeZone } = {}) => {
     const { systemInfo = {} } = useConfig()
     const { calendar = 'gregory', dateFormat } = systemInfo
     const { fromServerDate } = useTimeZoneConversion()
 
-    // NOTE: the passed date is assumed to be in ISO
-
-    // check that date is parsable as ISO
-    const parsedDate = new Date(date)
-    if (isNaN(parsedDate)) {
-        return <span>{i18n.t('Invalid date ({{date}})', { date })}</span>
+    if (!date || Number.isNaN(new Date(date).getTime())) {
+        return null
     }
 
-    // we first correct for time zone
     const dateClient = fromServerDate(date)
-
-    // then we convert to the system calendar (we pass the client time zone equivalent of the date)
     const inSystemCalendarDateString = convertFromIso8601ToString(
         dateClient.getClientZonedISOString(),
         calendar
     )
 
-    // we put it in the system setting for the date display
+    return formatDate({
+        dateString: inSystemCalendarDateString,
+        dateFormat,
+        includeTimeZone,
+    }).trim()
+}
 
-    return (
-        <span>
-            {formatDate({
-                dateString: inSystemCalendarDateString,
-                dateFormat,
-                includeTimeZone,
-            })}
-        </span>
-    )
+export const DateText = ({ date, includeTimeZone }) => {
+    const text = useDateText(date, { includeTimeZone })
+
+    if (text === null) {
+        return <span>{i18n.t('Invalid date ({{date}})', { date })}</span>
+    }
+
+    return <span>{text}</span>
 }
 
 DateText.propTypes = {

@@ -1,7 +1,6 @@
 import i18n from '@dhis2/d2-i18n'
-import { Button, IconInfo16, Tooltip, colors } from '@dhis2/ui'
+import { Button, Tooltip } from '@dhis2/ui'
 import { useIsMutating } from '@tanstack/react-query'
-import cx from 'classnames'
 import PropTypes from 'prop-types'
 import React from 'react'
 import useRightHandPanelContext from '../right-hand-panel/use-right-hand-panel-context.js'
@@ -14,6 +13,7 @@ import {
     useValidationStore,
 } from '../shared/index.js'
 import CompleteButton from './complete-button.jsx'
+import CompletionSummary from './completion-summary.jsx'
 import ErrorSummary from './error-summary.jsx'
 import FormExpiryInfo from './form-expiry-info.jsx'
 import styles from './main-tool-bar.module.css'
@@ -88,23 +88,11 @@ export default function MainToolBar() {
             <ErrorSummary />
             <FormExpiryInfo />
             {data?.completeStatus?.lastUpdatedBy && (
-                <span
-                    className={cx(styles.completionSummary, styles.toolbarItem)}
-                >
-                    <span className={cx(styles.icon)}>
-                        <IconInfo16 color={colors.grey700} />
-                    </span>
-
-                    <span>
-                        {data.completeStatus.complete
-                            ? i18n.t('Last completed by {{-username}}', {
-                                  username: data.completeStatus.lastUpdatedBy,
-                              })
-                            : i18n.t('Last incompleted by {{-username}}', {
-                                  username: data.completeStatus.lastUpdatedBy,
-                              })}
-                    </span>
-                </span>
+                <CompletionSummary
+                    complete={!!data.completeStatus.complete}
+                    lastUpdated={data.completeStatus.lastUpdated}
+                    lastUpdatedBy={data.completeStatus.lastUpdatedBy}
+                />
             )}
         </div>
     )
