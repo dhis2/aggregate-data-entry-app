@@ -11,16 +11,47 @@ jest.mock('./data-workspace-plugin.jsx', () => ({
     DataWorkspacePlugin: () => <p>data workspace</p>,
 }))
 
+const legacyProps = {
+    dataSetId: 'ds',
+    orgUnitId: 'ou',
+    periodId: '202401',
+    htmlCode: '<p></p>',
+}
+
 describe('PluginEntry', () => {
-    it('shows the data workspace by default', () => {
-        render(<PluginEntry dataSetId="ds" orgUnitId="ou" periodId="202401" />)
-        expect(screen.getByText('data workspace')).toBeInTheDocument()
+    it('shows a legacy custom form by default', () => {
+        render(<PluginEntry {...legacyProps} />)
+        expect(screen.getByText('legacy custom form')).toBeInTheDocument()
     })
 
-    it('shows a legacy custom form in LEGACY_CUSTOM_FORM mode', () => {
+    it('shows the data workspace in DATA_WORKSPACE mode', async () => {
         render(
-            <PluginEntry pluginMode="LEGACY_CUSTOM_FORM" htmlCode="<p></p>" />
+            <PluginEntry
+                pluginMode="DATA_WORKSPACE"
+                dataSetId="ds"
+                orgUnitId="ou"
+                periodId="202401"
+                dataValues={{ dataValues: [] }}
+            />
         )
-        expect(screen.getByText('legacy custom form')).toBeInTheDocument()
+        expect(await screen.findByText('data workspace')).toBeInTheDocument()
+    })
+
+    it('waits for the props of its mode', () => {
+        render(
+            <PluginEntry
+                pluginMode="DATA_WORKSPACE"
+                dataSetId="ds"
+                orgUnitId="ou"
+                periodId="202401"
+            />
+        )
+        expect(screen.getByRole('progressbar')).toBeInTheDocument()
+        expect(screen.queryByText('data workspace')).not.toBeInTheDocument()
+    })
+
+    it('waits for a data set', () => {
+        render(<PluginEntry {...legacyProps} dataSetId={undefined} />)
+        expect(screen.getByRole('progressbar')).toBeInTheDocument()
     })
 })
