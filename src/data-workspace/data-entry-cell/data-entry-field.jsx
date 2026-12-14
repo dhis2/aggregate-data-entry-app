@@ -39,6 +39,7 @@ export const DataEntryField = React.memo(function DataEntryField({
                 deId={de.id}
                 cocId={coc.id}
                 disabled={disabled}
+                readOnly
             >
                 <ReadOnlyValue dataElement={de} cocId={coc.id} />
             </InnerWrapper>

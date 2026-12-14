@@ -24,8 +24,12 @@
     /* Make this a coordinate context for corner indicators */
     position: relative;
 }
-.cellInnerWrapper:hover:not(.disabled):not(.highlighted) {
+.cellInnerWrapper:hover:not(.disabled):not(.highlighted):not(.readOnly) {
     outline: 1px solid #a0adba;
+}
+
+.readOnly {
+    cursor: default;
 }
 
 .active {

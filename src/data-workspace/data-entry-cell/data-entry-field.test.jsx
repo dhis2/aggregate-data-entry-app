@@ -7,8 +7,9 @@ import { DataEntryField } from './data-entry-field.jsx'
 // the wrapper's sync and validation state isn't what's tested here
 jest.mock('./inner-wrapper.jsx', () => ({
     // eslint-disable-next-line react/prop-types
-    InnerWrapper: ({ children, active, highlighted, locked }) => (
+    InnerWrapper: ({ children, active, highlighted, locked, readOnly }) => (
         <div
+            data-read-only={String(!!readOnly)}
             data-active={String(!!active)}
             data-highlighted={String(!!highlighted)}
             data-locked={String(!!locked)}
@@ -61,5 +62,6 @@ describe('DataEntryField', () => {
         expect(wrapper).toHaveAttribute('data-active', 'false')
         expect(wrapper).toHaveAttribute('data-highlighted', 'false')
         expect(wrapper).toHaveAttribute('data-locked', 'false')
+        expect(wrapper).toHaveAttribute('data-read-only', 'true')
     })
 })
