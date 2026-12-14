@@ -1,10 +1,12 @@
 import PropTypes from 'prop-types'
 import React, { useState } from 'react'
 import {
+    useIsReadOnly,
     useLockedContext,
     useHighlightedFieldStore,
 } from '../../shared/index.js'
 import { getFieldId } from '../get-field-id.jsx'
+import { ReadOnlyValue } from '../inputs/index.js'
 import { EntryFieldInput } from './entry-field-input.jsx'
 import { InnerWrapper } from './inner-wrapper.jsx'
 
@@ -27,6 +29,21 @@ export const DataEntryField = React.memo(function DataEntryField({
 
     const [active, setActive] = useState(false)
     const [valueSynced, setValueSynced] = useState(false)
+    const readOnly = useIsReadOnly()
+
+    // nothing to edit, so no active, highlighted or locked look either
+    if (readOnly) {
+        return (
+            <InnerWrapper
+                fieldname={fieldname}
+                deId={de.id}
+                cocId={coc.id}
+                disabled={disabled}
+            >
+                <ReadOnlyValue dataElement={de} cocId={coc.id} />
+            </InnerWrapper>
+        )
+    }
 
     return (
         <InnerWrapper
