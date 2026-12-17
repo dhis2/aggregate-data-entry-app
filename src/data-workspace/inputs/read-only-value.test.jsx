@@ -1,42 +1,38 @@
-import { formatReadOnlyValue } from './read-only-value.jsx'
+import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import React from 'react'
+import { useValueStore } from '../../shared/index.js'
+import { focusNext, focusPrev } from '../focus-utils/index.js'
+import { ReadOnlyValue } from './read-only-value.jsx'
 
-const options = [
-    { code: 'A', displayName: 'Option A' },
-    { code: 'B', displayName: 'Option B' },
-]
+jest.mock('../focus-utils/index.js', () => ({
+    focusNext: jest.fn(),
+    focusPrev: jest.fn(),
+}))
 
-describe('formatReadOnlyValue', () => {
-    it.each([
-        ['true', 'BOOLEAN', 'Yes'],
-        ['false', 'BOOLEAN', 'No'],
-        ['true', 'TRUE_ONLY', 'Yes'],
-        // a count of yes answers
-        ['12', 'BOOLEAN', '12'],
-        ['2024-01-05T10:30:00.000', 'DATETIME', '2024-01-05 10:30'],
-        ['2024-01-05', 'DATE', '2024-01-05'],
-        ['3.5', 'NUMBER', '3.5'],
-        ['', 'NUMBER', ''],
-        [undefined, 'TEXT', ''],
-    ])('shows %s of type %s as %s', (value, valueType, expected) => {
-        expect(formatReadOnlyValue({ value, valueType })).toBe(expected)
+describe('ReadOnlyValue', () => {
+    beforeEach(() => {
+        useValueStore
+            .getState()
+            .setInitialDataValues({ de: { coc: '12' } }, 'form')
+        render(<ReadOnlyValue dataElement={{ id: 'de' }} cocId="coc" />)
     })
 
-    it('shows options by name', () => {
-        expect(
-            formatReadOnlyValue({ value: 'B', valueType: 'TEXT', options })
-        ).toBe('Option B')
-        expect(
-            formatReadOnlyValue({
-                value: 'A,B',
-                valueType: 'MULTI_TEXT',
-                options,
-            })
-        ).toBe('Option A, Option B')
+    afterEach(jest.clearAllMocks)
+
+    it('shows the value as it came', () => {
+        expect(screen.getByText('12')).toBeInTheDocument()
     })
 
-    it('shows a value that is no option, such as a total, as it came', () => {
-        expect(
-            formatReadOnlyValue({ value: '7', valueType: 'INTEGER', options })
-        ).toBe('7')
+    it('can be reached by keyboard and moves on like data entry', async () => {
+        await userEvent.tab()
+        expect(screen.getByText('12')).toHaveFocus()
+
+        await userEvent.keyboard('{ArrowDown}')
+        await userEvent.keyboard('{Enter}')
+        expect(focusNext).toHaveBeenCalledTimes(2)
+
+        await userEvent.keyboard('{ArrowUp}')
+        expect(focusPrev).toHaveBeenCalledTimes(1)
     })
 })

@@ -4,7 +4,6 @@ import { EmbeddedContext, useValueStore } from '../../shared/index.js'
 import { render } from '../../test-utils/render.jsx'
 import { DataEntryField } from './data-entry-field.jsx'
 
-// the wrapper's sync and validation state isn't what's tested here
 jest.mock('./inner-wrapper.jsx', () => ({
     // eslint-disable-next-line react/prop-types
     InnerWrapper: ({ children, active, highlighted, locked, readOnly }) => (
@@ -38,7 +37,6 @@ const renderField = ({ readOnly }) =>
 
 describe('DataEntryField', () => {
     beforeEach(() => {
-        // e.g. a count of yes answers in a boolean field
         useValueStore
             .getState()
             .setInitialDataValues({ de: { coc: '12' } }, 'form')
