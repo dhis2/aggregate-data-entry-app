@@ -4,7 +4,7 @@ import React, { Suspense } from 'react'
 import LegacyCustomFormPlugin from '../plugin-legacy-custom-forms/index.jsx'
 import { PLUGIN_MODES } from './plugin-modes.js'
 
-// only loaded when another app embeds the workspace, not for custom forms
+// not loaded for data entry's own custom forms
 const DataWorkspacePlugin = React.lazy(() =>
     import('./data-workspace-plugin.jsx').then((module) => ({
         default: module.DataWorkspacePlugin,
@@ -24,11 +24,11 @@ const Loader = () => (
 )
 
 /*
- * An app has a single plugin entry point: data entry's custom forms by
- * default, the data workspace when another app asks for it.
+ * An app has a single plugin entry point: the data workspace other apps
+ * embed by default, data entry's own custom forms when it asks for them.
  */
 const PluginEntry = ({
-    pluginMode = PLUGIN_MODES.LEGACY_CUSTOM_FORM,
+    pluginMode = PLUGIN_MODES.DATA_WORKSPACE,
     ...props
 }) => {
     const hasProps =
