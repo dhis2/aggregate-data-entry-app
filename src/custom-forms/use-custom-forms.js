@@ -13,9 +13,10 @@ const getCustomForms = createSelector(getDataSets, (dataSets) =>
         }))
 )
 
-const useCustomForms = () => {
+const useCustomForms = ({ enabled = true } = {}) => {
     return useQuery(keys.all, {
         select: getCustomForms,
+        enabled,
     })
 }
 

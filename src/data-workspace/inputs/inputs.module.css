@@ -122,3 +122,8 @@
     font-size: 14px;
     margin-block-end: var(--spacers-dp4);
 }
+
+.readOnlyValue {
+    composes: hw100 cellPadding;
+    overflow-wrap: anywhere;
+}

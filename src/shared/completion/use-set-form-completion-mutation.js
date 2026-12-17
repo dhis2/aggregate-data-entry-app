@@ -1,7 +1,8 @@
 import { useAlert, useConfig, useDataEngine } from '@dhis2/app-runtime'
 import i18n from '@dhis2/d2-i18n'
-import { useQueryClient, useMutation } from '@tanstack/react-query'
+import { useQueryClient } from '@tanstack/react-query'
 import { getNowInCalendarString } from '../date/index.js'
+import { useWriteMutation } from '../embedded/index.js'
 import { useDataValueSetQueryKey } from '../use-data-value-set/index.js'
 import { useUsername } from '../use-user-info/use-user-info.js'
 import { mutationKeys } from './mutation-key-factory.js'
@@ -55,7 +56,7 @@ export function useSetFormCompletionMutation() {
     const { systemInfo = {} } = useConfig()
     const { serverTimeZoneId: timezone = 'Etc/UTC' } = systemInfo
 
-    return useMutation(mutationFn, {
+    return useWriteMutation(mutationFn, {
         // retry: 0, // @TODO: Is this correct?
         mutationKey,
         onMutate: async ({ completed: complete }) => {

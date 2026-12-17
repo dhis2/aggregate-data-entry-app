@@ -12,3 +12,4 @@ export {
     validatorsByValueType,
     minMaxValidatorsByValueType,
 } from './validators.js'
+export * from './read-only-value.jsx'

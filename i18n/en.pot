@@ -640,6 +640,12 @@ msgstr "{{pendingMutations}} change saved locally"
 msgid "{{pendingMutations}} changes saved locally"
 msgstr "{{pendingMutations}} changes saved locally"
 
+msgid "The data entry form is not available"
+msgstr "The data entry form is not available"
+
+msgid "The data set could not be loaded. You may not have access to it."
+msgstr "The data set could not be loaded. You may not have access to it."
+
 msgid "Loading file info failed"
 msgstr "Loading file info failed"
 

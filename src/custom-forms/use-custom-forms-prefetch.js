@@ -8,10 +8,10 @@ function getAlertSettings() {
     return { warning: true }
 }
 
-const useCustomFormsPrefetch = () => {
+const useCustomFormsPrefetch = ({ enabled = true } = {}) => {
     const { show: showAlert } = useAlert((message) => message, getAlertSettings)
     const queryClient = useQueryClient()
-    const { isSuccess, isError, error, data } = useCustomForms()
+    const { isSuccess, isError, error, data } = useCustomForms({ enabled })
 
     if (isError) {
         showAlert(

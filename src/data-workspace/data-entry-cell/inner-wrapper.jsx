@@ -64,6 +64,7 @@ export function InnerWrapper({
     highlighted,
     valueSynced,
     active,
+    readOnly,
 }) {
     const hasComment = useValueStore((state) =>
         state.hasComment({
@@ -151,6 +152,7 @@ export function InnerWrapper({
                     [styles.highlighted]: highlighted,
                     [styles.disabled]: disabled,
                     [styles.locked]: locked,
+                    [styles.readOnly]: readOnly,
                 })}
             >
                 {children}
@@ -174,5 +176,7 @@ InnerWrapper.propTypes = {
     fieldname: PropTypes.string,
     highlighted: PropTypes.bool,
     locked: PropTypes.bool,
+    // no hover outline: there's nothing to edit
+    readOnly: PropTypes.bool,
     valueSynced: PropTypes.bool,
 }
