@@ -126,7 +126,7 @@ export function SectionFormSection({
                                             <IconChevronDown16 color="var(--colors-white)" />
                                         ))}
                                 </div>
-                                <div>
+                                <div className={styles.labelBlock}>
                                     <div className={styles.title}>
                                         {section.displayName}
                                     </div>

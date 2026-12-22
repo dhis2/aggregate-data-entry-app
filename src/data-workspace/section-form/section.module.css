@@ -52,6 +52,11 @@
     outline: none;
 }
 
+.labelBlock {
+    flex: 1;
+    contain: inline-size;
+}
+
 .title {
     color: var(--colors-grey050);
     font-weight: 400;
@@ -62,6 +67,7 @@
     font-size: 13px;
     margin-block-start: 2px;
     font-weight: 300;
+    overflow-wrap: anywhere;
 }
 
 .filterWrapper {
